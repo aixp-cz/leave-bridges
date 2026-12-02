@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Šest dní za jeden den dovolené</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #e6efe8;
+      --ink: #1a2c22;
+      --muted: #24382c;
+      --line: #8eaa98;
+      --card: #f4faf6;
+      --holiday: #f4edd4;
+      --weekend: #d3e2d8;
+      --vacation: #6e1624;
+      --vacation-ink: #fffaf8;
+      --work: #f7fbf8;
+      --focus: #6e1624;
+      --track: #3f5c4a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --paper: #121c16;
+        --ink: #e7f2ea;
+        --muted: #d5e6da;
+        --line: #6d907c;
+        --card: #1b2921;
+        --holiday: #3e381c;
+        --weekend: #24382c;
+        --vacation: #f0b7c0;
+        --vacation-ink: #2a0c12;
+        --work: #1b2921;
+        --focus: #f0b7c0;
+        --track: #b7d0c2;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Alegreya Sans", "Segoe UI", sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.45;
+    }
+    h1, h2, h3, .exchange {
+      font-family: Alegreya, Georgia, serif;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0 0 0.6rem; max-width: 18ch; }
+    h2 { font-size: 1.8rem; margin: 2.2rem 0 0.6rem; }
+    h3 { font-size: 1.45rem; margin: 0; }
+    p { margin: 0.4rem 0 0.8rem; max-width: 68ch; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    .skip:not(:focus) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .skip:focus {
+      position: fixed;
+      top: 0.5rem;
+      left: 0.5rem;
+      z-index: 2;
+      background: var(--card);
+      color: var(--ink);
+      padding: 0.4rem 0.7rem;
+    }
+    main { width: min(72rem, calc(100% - 2rem)); margin: 0 auto; padding: 1.5rem 0 4rem; }
+    .mast { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; align-items: baseline; margin: 0 0 1.4rem; font-size: 1rem; }
+    .mast a { color: inherit; }
+    .mast a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+    .exchange { font-size: 1.35rem; margin: 0.2rem 0 0.6rem; }
+    .note { color: var(--muted); font-size: 1rem; }
+    .pattern {
+      border-top: 1px solid var(--line);
+      padding: 1rem 0 0.4rem;
+    }
+    .strips { display: flex; flex-direction: column; gap: 0.4rem; }
+    .strip { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .chip {
+      width: 4.1rem;
+      min-height: 3.5rem;
+      padding: 0.25rem 0.2rem 0.3rem;
+      background: var(--work);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .chip-wd, .chip-tag, .tag { font-size: 0.72rem; letter-spacing: 0; }
+    .chip-num, .num { font-variant-numeric: tabular-nums; font-weight: 700; }
+    .chip.weekend { background: var(--weekend); }
+    .chip.holiday { background: var(--holiday); }
+    .chip.vacation { background: var(--vacation); color: var(--vacation-ink); border-color: var(--vacation); }
+    .years { font-size: 1rem; }
+    .year-jump, .step {
+      font: inherit;
+      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 0.15rem 0.4rem;
+      margin: 0 0.15rem 0.15rem 0;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.2rem;
+      align-items: end;
+      margin: 0.6rem 0 1rem;
+    }
+    .controls label { display: block; font-size: 1rem; margin-bottom: 0.25rem; }
+    .year-field { flex: 1 1 16rem; }
+    input[type="range"] {
+      --control-value: 50%;
+      appearance: none;
+      width: 100%;
+      height: 2rem;
+      background: transparent;
+      margin: 0;
+    }
+    input[type="range"]:focus-visible { outline-offset: 4px; }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 0.45rem;
+      background: linear-gradient(to right, var(--ink) var(--control-value), var(--track) var(--control-value));
+      border-radius: 999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      width: 1.15rem;
+      height: 1.15rem;
+      margin-top: -0.35rem;
+      border-radius: 50%;
+      background: var(--vacation);
+      border: 2px solid var(--ink);
+    }
+    input[type="range"]::-moz-range-track {
+      height: 0.45rem;
+      background: var(--track);
+      border: 0;
+      border-radius: 999px;
+    }
+    input[type="range"]::-moz-range-progress {
+      height: 0.45rem;
+      background: var(--ink);
+      border-radius: 999px;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 1.15rem;
+      height: 1.15rem;
+      border-radius: 50%;
+      background: var(--vacation);
+      border: 2px solid var(--ink);
+    }
+    output { font-family: Alegreya, Georgia, serif; font-size: 1.8rem; }
+    select, .step { font-size: 1rem; padding: 0.35rem 0.5rem; background: var(--card); color: var(--ink); border: 1px solid var(--line); }
+    table { border-collapse: collapse; width: 100%; margin: 0.4rem 0 1rem; }
+    caption { text-align: left; font-family: Alegreya, Georgia, serif; font-size: 1.25rem; margin-bottom: 0.3rem; }
+    th, td { text-align: left; padding: 0.25rem 0.4rem; vertical-align: top; }
+    #offers td, #offers th { border-bottom: 1px solid var(--line); }
+    tr.is-best { background: color-mix(in srgb, var(--vacation) 18%, var(--card)); }
+    .months { display: grid; grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr)); gap: 1rem 1.4rem; }
+    .month { background: var(--card); }
+    .month th { font-weight: 500; color: var(--muted); }
+    .month td { width: 14.28%; height: 3.15rem; border: 1px solid var(--line); padding: 0.15rem 0.2rem; }
+    .month td.empty { border-color: transparent; background: transparent; }
+    .day { background: var(--work); line-height: 1.05; }
+    .day .num, .day .tag { display: block; }
+    .day .tag { font-size: 0.68rem; }
+    .day.weekend { background: var(--weekend); }
+    .day.holiday, .day.substitute { background: var(--holiday); }
+    .day.bridge { background: var(--card); box-shadow: inset 0 -3px 0 var(--track); }
+    .day.best { background: var(--vacation); color: var(--vacation-ink); }
+    .day.today .num { text-decoration: underline; text-underline-offset: 2px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0.2rem 0 1rem; }
+    .legend span { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .swatch { width: 1rem; height: 1rem; border: 1px solid var(--line); display: inline-block; }
+    .swatch.work { background: var(--work); }
+    .swatch.weekend { background: var(--weekend); }
+    .swatch.holiday { background: var(--holiday); }
+    .swatch.vacation { background: var(--vacation); }
+    .assumptions { font-size: 1rem; color: var(--muted); }
+    .assumptions li { margin: 0.25rem 0; }
+    #status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    @media (forced-colors: active) {
+      .chip, .day, .swatch, .year-jump, .step, select {
+        border: 1px solid CanvasText;
+        background: Canvas;
+        color: CanvasText;
+      }
+      .chip.vacation, .day.best, .swatch.vacation {
+        background: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+      }
+      .day.today .num { outline: 2px solid Highlight; }
+      tr.is-best { background: transparent; outline: 2px solid Highlight; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#rok">Přeskočit na vybraný rok</a>
+  <main>
+    <header class="mast">
+      <a href="https://aixp.cz">Domů</a>
+      <a href="./index.html">Shrnutí</a>
+      <span>Grok 4.7, 2. prosince 2026</span>
+    </header>
+    <h1>Šest dní za jeden den dovolené</h1>
+    <div id="lead"></div>
+
+    <h2>Sedm poloh Štědrého dne</h2>
+    <p>Pevné svátky drží od července do Vánoc stejný odstup. Proto den v týdnu, na který padne 24. prosinec, rozhodne i o červenci. Řádky jsou seřazené od nejlepšího poměru. Označený den je dovolená, ne svátek.</p>
+    <div id="board"></div>
+
+    <h2 id="rok-nadpis">Vybraný rok</h2>
+    <form class="controls">
+      <div class="year-field">
+        <label for="rok">Rok</label>
+        <input id="rok" type="range" min="1993" max="2100" value="2026" step="1">
+      </div>
+      <output id="rok-value" for="rok">2026</output>
+      <button type="button" class="step" id="prev">Předchozí rok</button>
+      <button type="button" class="step" id="next">Další rok</button>
+      <div>
+        <label for="rezim">Co počítat jako den klidu</label>
+        <select id="rezim">
+          <option value="zakon">Zákon: Velký pátek až od roku 2016</option>
+          <option value="s-patkem">Stejné svátky, Velký pátek i dřív</option>
+          <option value="nahrada">Model, ne zákon: víkendový svátek přidá další všední den</option>
+        </select>
+      </div>
+    </form>
+    <div id="year-lead"></div>
+    <div id="offers"></div>
+    <div class="legend">
+      <span><i class="swatch work"></i> pracovní den</span>
+      <span><i class="swatch weekend"></i> víkend</span>
+      <span><i class="swatch holiday"></i> svátek</span>
+      <span><i class="swatch vacation"></i> dovolená v nejlepší výměně</span>
+    </div>
+    <div class="months" id="months"></div>
+
+    <h2>Co model vědomě nedělá</h2>
+    <ul class="assumptions">
+      <li>Pracovní týden je pondělí až pátek. Směnný provoz, částečné úvazky a ředitelské volno v tom nejsou.</li>
+      <li>Svátek v sobotu nebo v neděli nepřidává další den. Náhradní volno v zákoníku práce je odměna za práci ve svátek, ne náhrada za svátek, který padl na víkend.</li>
+      <li>Svátky jsou ty ze zákona č. 245/2000 Sb. Velký pátek je mezi nimi od roku 2016, zákon č. 359/2015 Sb.</li>
+      <li>Most je jeden nebo dva pracovní dny vklíněné mezi dny klidu. Delší mezeru model nekupuje.</li>
+      <li>Třetí přepínač je protichůdný model. Není to popis českého práva.</li>
+    </ul>
+  </main>
+  <div id="status" aria-live="polite"></div>
+  <script src="./svatky.js"></script>
+  <script src="./app.js"></script>
+  <script data-goatcounter="https://aixp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+{
+  "range": [
+    1993,
+    2100
+  ],
+  "bestDeal": {
+    "year": 2018,
+    "streak": 9,
+    "cost": 2,
+    "span": [
+      17887,
+      17895
+    ],
+    "bridge": 17892
+  },
+  "yearsWithStreak6": [
+    2019,
+    2024,
+    2030,
+    2041,
+    2047,
+    2052,
+    2058,
+    2069,
+    2075,
+    2080,
+    2086,
+    2097
+  ],
+  "yearsWithout6": 49,
+  "maxWeekdayHolidays": {
+    "year": 2018,
+    "n": 11,
+    "weekend": 2
+  },
+  "minWeekdayHolidays": {
+    "year": 2022,
+    "n": 8,
+    "weekend": 5
+  },
+  "sample2026": {
+    "year": 2026,
+    "weekdayHolidays": 11,
+    "weekendHolidays": 2,
+    "restDays": 115,
+    "natural": {
+      "length": 4,
+      "from": {
+        "y": 2026,
+        "m": 4,
+        "d": 3,
+        "wd": 5
+      },
+      "to": {
+        "y": 2026,
+        "m": 4,
+        "d": 6,
+        "wd": 1
+      }
+    },
+    "best": {
+      "cost": 1,
+      "streak": 4,
+      "bridge": {
+        "y": 2026,
+        "m": 1,
+        "d": 2,
+        "wd": 5
+      },
+      "from": {
+        "y": 2026,
+        "m": 1,
+        "d": 1,
+        "wd": 4
+      },
+      "to": {
+        "y": 2026,
+        "m": 1,
+        "d": 4,
+        "wd": 0
+      }
+    },
+    "boughtCost": 2,
+    "boughtLongest": 4,
+    "offers": [
+      {
+        "cost": 1,
+        "streak": 4,
+        "bridge": "2.1."
+      },
+      {
+        "cost": 1,
+        "streak": 4,
+        "bridge": "16.11."
+      },
+      {
+        "cost": 2,
+        "streak": 5,
+        "bridge": "26.10."
+      },
+      {
+        "cost": 2,
+        "streak": 5,
+        "bridge": "29.10."
+      }
+    ],
+    "holidays": [
+      "1.1. čt Nový rok",
+      "3.4. pá Velký pátek",
+      "6.4. po Velikonoční pondělí",
+      "1.5. pá Svátek práce",
+      "8.5. pá Den vítězství",
+      "5.7. ne Cyril a Metoděj",
+      "6.7. po Jan Hus",
+      "28.9. po Den české státnosti",
+      "28.10. st Vznik Československa",
+      "17.11. út 17. listopad",
+      "24.12. čt Štědrý den",
+      "25.12. pá 1. svátek vánoční",
+      "26.12. so 2. svátek vánoční"
+    ]
+  },
+  "sample2027": {
+    "year": 2027,
+    "weekdayHolidays": 9,
+    "weekendHolidays": 4,
+    "restDays": 113,
+    "natural": {
+      "length": 4,
+      "from": {
+        "y": 2027,
+        "m": 3,
+        "d": 26,
+        "wd": 5
+      },
+      "to": {
+        "y": 2027,
+        "m": 3,
+        "d": 29,
+        "wd": 1
+      }
+    },
+    "best": {
+      "cost": 1,
+      "streak": 4,
+      "bridge": {
+        "y": 2027,
+        "m": 9,
+        "d": 27,
+        "wd": 1
+      },
+      "from": {
+        "y": 2027,
+        "m": 9,
+        "d": 25,
+        "wd": 6
+      },
+      "to": {
+        "y": 2027,
+        "m": 9,
+        "d": 28,
+        "wd": 2
+      }
+    },
+    "boughtCost": 2,
+    "boughtLongest": 4,
+    "offers": [
+      {
+        "cost": 1,
+        "streak": 4,
+        "bridge": "27.9."
+      },
+      {
+        "cost": 1,
+        "streak": 4,
+        "bridge": "29.10."
+      },
+      {
+        "cost": 2,
+        "streak": 5,
+        "bridge": "15.11."
+      },
+      {
+        "cost": 2,
+        "streak": 5,
+        "bridge": "18.11."
+      }
+    ],
+    "holidays": [
+      "1.1. pá Nový rok",
+      "26.3. pá Velký pátek",
+      "29.3. po Velikonoční pondělí",
+      "1.5. so Svátek práce",
+      "8.5. so Den vítězství",
+      "5.7. po Cyril a Metoděj",
+      "6.7. út Jan Hus",
+      "28.9. út Den české státnosti",
+      "28.10. čt Vznik Československa",
+      "17.11. st 17. listopad",
+      "24.12. pá Štědrý den",
+      "25.12. so 1. svátek vánoční",
+      "26.12. ne 2. svátek vánoční"
+    ]
+  },
+  "sample2016": {
+    "year": 2016,
+    "weekdayHolidays": 9,
+    "weekendHolidays": 4,
+    "restDays": 114,
+    "natural": {
+      "length": 4,
+      "from": {
+        "y": 2016,
+        "m": 3,
+        "d": 25,
+        "wd": 5
+      },
+      "to": {
+        "y": 2016,
+        "m": 3,
+        "d": 28,
+        "wd": 1
+      }
+    },
+    "best": {
+      "cost": 1,
+      "streak": 5,
+      "bridge": {
+        "y": 2016,
+        "m": 7,
+        "d": 4,
+        "wd": 1
+      },
+      "from": {
+        "y": 2016,
+        "m": 7,
+        "d": 2,
+        "wd": 6
+      },
+      "to": {
+        "y": 2016,
+        "m": 7,
+        "d": 6,
+        "wd": 3
+      }
+    },
+    "boughtCost": 2,
+    "boughtLongest": 5,
+    "offers": [
+      {
+        "cost": 1,
+        "streak": 5,
+        "bridge": "4.7."
+      },
+      {
+        "cost": 1,
+        "streak": 4,
+        "bridge": "18.11."
+      },
+      {
+        "cost": 2,
+        "streak": 6,
+        "bridge": "7.7."
+      },
+      {
+        "cost": 2,
+        "streak": 5,
+        "bridge": "26.9."
+      },
+      {
+        "cost": 2,
+        "streak": 5,
+        "bridge": "29.9."
+      }
+    ],
+    "holidays": [
+      "1.1. pá Nový rok",
+      "25.3. pá Velký pátek",
+      "28.3. po Velikonoční pondělí",
+      "1.5. ne Svátek práce",
+      "8.5. ne Den vítězství",
+      "5.7. út Cyril a Metoděj",
+      "6.7. st Jan Hus",
+      "28.9. st Den české státnosti",
+      "28.10. pá Vznik Československa",
+      "17.11. čt 17. listopad",
+      "24.12. so Štědrý den",
+      "25.12. ne 1. svátek vánoční",
+      "26.12. po 2. svátek vánoční"
+    ]
+  }
+}
